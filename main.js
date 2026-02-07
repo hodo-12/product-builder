@@ -1,62 +1,17 @@
 
-class LottoGenerator extends HTMLElement {
-    constructor() {
-        super();
-        const shadow = this.attachShadow({ mode: 'open' });
+const dinnerMenus = [
+    "불고기", "비빔밥", "김치찌개", "된장찌개", "삼겹살",
+    "치킨", "피자", "족발", "보쌈", "초밥",
+    "파스타", "스테이크", "라면", "떡볶이", "볶음밥",
+    "카레", "돈까스", "햄버거", "샌드위치", "샐러드"
+];
 
-        const wrapper = document.createElement('div');
-        wrapper.setAttribute('class', 'lotto-numbers');
+const menuDisplay = document.getElementById('menu-display');
+const generateBtn = document.getElementById('generate-btn');
 
-        const style = document.createElement('style');
-        style.textContent = `
-            .lotto-numbers {
-                display: flex;
-                justify-content: center;
-                gap: 10px;
-            }
-            .lotto-number {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-                background-color: var(--lotto-number-bg, #f0f2f5); /* Fallback for shadow DOM */
-                font-size: 20px;
-                font-weight: bold;
-                color: var(--lotto-number-color, #333); /* Fallback for shadow DOM */
-                box-shadow: 0 2px 5px var(--box-shadow-light, rgba(0,0,0,0.1)); /* Fallback */
-                transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-            }
-        `;
-
-        shadow.appendChild(style);
-        shadow.appendChild(wrapper);
-
-        this.generateNumbers();
-    }
-
-    generateNumbers() {
-        const wrapper = this.shadowRoot.querySelector('.lotto-numbers');
-        wrapper.innerHTML = ''; // Clear previous numbers
-        const numbers = new Set();
-        while (numbers.size < 6) {
-            numbers.add(Math.floor(Math.random() * 45) + 1);
-        }
-
-        for (const number of [...numbers].sort((a, b) => a - b)) {
-            const numberElement = document.createElement('div');
-            numberElement.setAttribute('class', 'lotto-number');
-            numberElement.textContent = number;
-            wrapper.appendChild(numberElement);
-        }
-    }
-}
-
-customElements.define('lotto-generator', LottoGenerator);
-
-document.getElementById('generate-btn').addEventListener('click', () => {
-    document.querySelector('lotto-generator').generateNumbers();
+generateBtn.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * dinnerMenus.length);
+    menuDisplay.textContent = dinnerMenus[randomIndex];
 });
 
 const themeToggle = document.getElementById('theme-toggle');
